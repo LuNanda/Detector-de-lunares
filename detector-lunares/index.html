@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Detector de Lunares y Lesiones de Piel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">🩺</div>
+                <div class="brand-text">
+                    <p class="title">Detector de Lunares y Lesiones de Piel</p>
+                    <p class="subtitle">Análisis asistido por IA (Roboflow) — apoyo a la decisión clínica</p>
+                </div>
+            </div>
+            <div class="pill"><span class="dot"></span>Listo para analizar</div>
+        </div>
+
+        <div class="layout">
+            <!-- Panel Izquierdo -->
+            <div class="panel">
+                <div class="panel-head">
+                    <h1>Evaluación de imagen</h1>
+                    <p>Sube una foto clara de la lesión (o usa la cámara en móvil). El resultado es orientativo y debe ser validado por un dermatólogo.</p>
+                </div>
+                <div class="panel-body">
+
+                    <div class="health-notice" role="status" aria-live="polite">
+                        <strong>Aviso importante</strong>
+                        Herramienta de apoyo a la decisión clínica. No es un diagnóstico ni sustituye la evaluación de un dermatólogo.
+                    </div>
+
+                    <div class="file-picker" id="filePicker">
+                        <input type="file" id="imageInput" accept="image/*" capture="environment" />
+                        <label for="imageInput" class="file-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                            <span>Subir imagen</span>
+                        </label>
+                        <span class="file-hint-text">También puedes arrastrar y soltar una imagen aquí.</span>
+                        <span class="file-name" id="fileName">Ningún archivo seleccionado</span>
+                    </div>
+                    <p class="privacy-note">La imagen se envía a un servicio externo (Roboflow) para su análisis.</p>
+
+                    <div class="row">
+                        <button id="analyzeBtn" disabled>Analizar imagen</button>
+                    </div>
+
+                    <div class="loading" id="loading">Analizando imagen...</div>
+                    <div class="error" id="errorBox"></div>
+
+                    <div class="status neutral" id="statusBox">
+                        <h2 id="statusTitle">Resultado</h2>
+                        <p id="statusText"></p>
+                        <div class="meta" id="confidenceText"></div>
+                        <div class="meta" id="secondPredText" style="display:none;"></div>
+                    </div>
+
+                    <div class="subsection" id="extraSection">
+                        <div class="info-card" id="extraInfo"></div>
+                        <div class="actions">
+                            <button class="secondary" id="toggleTipsBtn">Ver recomendaciones</button>
+                            <button id="resetBtn">Nuevo análisis</button>
+                        </div>
+                        <div class="info-card" id="tipsBox" style="display:none; margin-top:10px; white-space:pre-wrap;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Derecho -->
+            <div class="panel">
+                <div class="panel-head" style="background: linear-gradient(180deg, rgba(16,185,129,.06), transparent 60%);">
+                    <h1 style="font-size:14px; margin:0;">Vista previa</h1>
+                    <p style="margin:6px 0 0 0; color:var(--muted); font-size:13px;">Revisa que la lesión se vea nítida, con buena iluminación y sin desenfoque.</p>
+                </div>
+                <div class="panel-body">
+                    <div class="preview">
+                        <img id="previewImage" alt="Vista previa de la imagen seleccionada" style="display:none;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
