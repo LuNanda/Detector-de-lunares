@@ -1,5 +1,5 @@
 [build]
-  publish = "."
+  publish = "detector-lunares"
 
 [functions]
-  directory = "netlify/functions"
+  directory = "detector-lunares/netlify/functions"
