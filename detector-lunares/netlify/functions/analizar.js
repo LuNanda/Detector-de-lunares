@@ -48,7 +48,7 @@ exports.handler = async (event) => {
   }
 
   const MODEL_URL =
-    "https://serverless.roboflow.com/skin-cancer-detection-wfldq-80chw/5";
+    "https://serverless.roboflow.com/skin-cancer-detection-wfldq-80chw/6";
 
   try {
     const rfResponse = await fetch(MODEL_URL, {
